@@ -1,0 +1,251 @@
+/* Paleta Natureza/Ipês (Mantida):
+   - Fundo: #F9FFF3 (Verde muito claro/Quase Branco)
+   - Texto Principal: #2E472A (Verde Musgo Escuro)
+   - Cor de Acabamento/Destaque (Amarelo Dourado): #D5AA43
+*/
+
+/* ---------------------------------------------------- */
+/* Base e Tipografia (Ajuste da Tela) */
+/* ---------------------------------------------------- */
+body {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que o padding não quebre a responsividade */
+    background-color: #F9FFF3;
+    color: #2E472A;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+}
+
+h1 {
+    text-align: center;
+    margin: 50px 0 40px 0;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #1A3017;
+    border-bottom: 1px solid #E5EADF; 
+    padding-bottom: 10px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------------------------------------------------- */
+/* Galeria (Responsividade Otimizada) */
+/* ---------------------------------------------------- */
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    /* Distribui o espaço entre e ao redor das fotos */
+    justify-content: space-evenly; 
+    gap: 40px 20px;
+    padding: 20px 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.foto {
+    /* Largura flexível para responsividade (ajuste à tela) */
+    width: calc(33% - 20px); 
+    min-width: 250px; 
+    
+    /* A CHAVE para o Tamanho Padrão ÚNICO (todas as miniaturas terão esta altura) */
+    height: 300px; 
+    
+    overflow: hidden;
+    border: none;
+    border-radius: 8px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1), 0 0 0 1px #D5AA43;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    cursor: pointer;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    /* A CHAVE para que a imagem preencha a altura padrão sem distorcer, cortando o excesso */
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.6s ease-out; 
+}
+
+.foto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25), 0 0 0 2px #D5AA43;
+}
+
+.foto:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ---------------------------------------------------- */
+/* Detalhes/Modal (Ajuste de Tela) */
+/* ---------------------------------------------------- */
+
+.detalhes {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(46, 71, 42, 0.95);
+    z-index: 1000;
+    
+    /* CORREÇÃO CHAVE: Permite rolagem no modal se o conteúdo for maior que a tela (celulares) */
+    overflow-y: auto; 
+    padding: 20px 0;
+}
+
+.imagem-detalhe {
+    background-color: white;
+    padding: 50px;
+    border-radius: 10px;
+    max-width: 900px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.95);
+    animation: fadeIn 0.4s forwards;
+    /* Margem para o conteúdo não tocar as bordas do scroll */
+    margin: 50px 20px; 
+}
+
+@keyframes fadeIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Tamanho da Imagem de Detalhe (Ajuste Perfeito à Tela) */
+.imagem-detalhe img{
+    width: 100%; /* Ocupa 100% da largura do contêiner */
+    height: auto; /* MANTÉM A PROPORÇÃO da foto em qualquer tela */
+    display: block;
+    border-radius: 4px;
+}
+
+.imagem-detalhe h2 {
+    font-size: 2.5em;
+    font-weight: 400;
+    color: #1A3017;
+    margin-top: 10px;
+}
+
+.imagem-detalhe p {
+    font-size: 1.2em;
+    color: #587954;
+}
+
+/* Link de Fechar/Voltar */
+.fechar {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 1001;
+}
+
+.fechar a {
+    color: #D5AA43;
+    text-decoration: none;
+    font-size: 2em;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.1); 
+    border-radius: 50%;
+    padding: 5px 12px;
+    transition: color 0.3s, background 0.3s;
+}
+
+.fechar a:hover {
+    color: #FFFFFF;
+    background-color: #D5AA43; 
+}
+
+
+/* ---------------------------------------------------- */
+/* Rodapé */
+/* ---------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 10px 5px;
+    margin-top: 60px;
+    border-top: 5px solid #D5AA43;
+    font-size: 0.95em;
+    color: #587954;
+    background-color: #F4FDE5;
+}
+
+/* ---------------------------------------------------- */
+/* Media Queries (Ajuste da Tela) */
+/* ---------------------------------------------------- */
+@media (max-width: 900px) {
+    /* Telas de Tablet */
+    .foto {
+        width: calc(50% - 30px); /* 2 fotos por linha */
+        height: 250px; /* Altura padrão um pouco menor */
+    }
+}
+
+@media (max-width: 600px) {
+    /* Telas de Celular */
+    h1 {
+        font-size: 1.8em;
+        letter-spacing: 2px;
+        margin-top: 30px;
+    }
+    .foto {
+        width: 90%; /* 1 foto por linha */
+        height: 280px; /* Altura padrão ajustada */
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .imagem-detalhe {
+        padding: 25px;
+    }
+}
+/* Defina esta classe para todas as imagens que você quer padronizar */
+.imagem-padrao {
+    /* CHAVE 1: Define um tamanho padronizado (altura e largura iguais para um quadrado) */
+    width: 300px; 
+    height: 300px; 
+    
+    /* CHAVE 2: Garante que a imagem preencha a área sem distorcer, cortando o excesso */
+    object-fit: cover; 
+    
+    /* CHAVE 3: Ajuste de Tela: Permite que a imagem se ajuste em contêineres menores */
+    max-width: 100%; 
+    display: block; /* Garante que ela ocupe seu próprio espaço */
+}
+
+/* Se você usar um contêiner (como no seu código .foto), o CSS fica assim: */
+
+.foto {
+    width: 300px;
+    height: 300px; /* Tamanho Padrão do contêiner */
+    overflow: hidden; /* Esconde a parte da imagem que for cortada */
+    max-width: 100%; /* Ajuste de Tela: Permite que o contêiner diminua */
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem preencher o contêiner de 300x300 */
+}
+/* Esta regra se aplica a TODAS as tags <img> do seu site */
+img {
+    /* CHAVE: Ajuste de Tela - A imagem nunca será maior que o seu contêiner */
+    max-width: 100%; 
+    /* CHAVE: Mantém a proporção da imagem. Quando a largura diminui, a altura acompanha */
+    height: auto; 
+    
+    /* Garante que ela nunca vá além da largura original da imagem (opcional, mas recomendado) */
+    width: auto; 
+}
